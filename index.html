@@ -3,79 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI_Space 網頁入口</title>
+<meta name="theme-color" content="#3F5F8C">
+<title>WCCheng MD 入口網頁</title>
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-body{margin:0;padding:1rem;font-family:system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;line-height:1.6;color:#222;background:#fafafa}
-main{max-width:44rem;margin:0 auto}
-h1{font-size:1.4rem;margin:.2rem 0 .8rem}
-.ctl button{font:inherit;padding:.25rem .8rem;margin-right:.4rem;border:1px solid #999;border-radius:4px;background:#fff;cursor:pointer}
-details{margin:.3rem 0}
-summary{cursor:pointer;padding:.2rem 0}
-details.machine>summary{font-size:1.15rem;font-weight:bold}
-details.project{margin-left:1.2rem}
-details.project>summary{font-family:ui-monospace,Consolas,monospace}
-ul{margin:.2rem 0 .6rem;padding-left:1.6rem}
-li{margin:.25rem 0}
-a{color:#0b57d0}
-.tag{color:#a33;font-size:.9em;margin-left:.3rem}
-footer{margin-top:2rem;color:#666;font-size:.9rem}
+@font-face{font-family:"Noto Sans TC Subset";src:url(fonts/NotoSansTC-subset.woff2) format("woff2");
+font-weight:100 900;font-display:swap}
+:root{--sky-paper:#F3F7FB;--canal:#3F5F8C;--ink:#1F2B3A;--dusk:#F1C7A6;--palm:#58733F;--mist:#647080}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky-paper);color:var(--ink);line-height:1.7;font-weight:400;
+font-family:"Noto Sans TC Subset","Noto Sans TC","Source Han Sans TC","思源黑體","PingFang TC","Microsoft JhengHei",sans-serif}
+.hero{position:relative;height:min(46vh,420px);overflow:hidden;background:var(--dusk)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;
+background:linear-gradient(to bottom,rgba(243,247,251,0),var(--sky-paper))}
+.hero-text{position:relative;z-index:1;max-width:44rem;margin:0 auto;padding:clamp(1.5rem,7vh,3.5rem) 1.5rem 0}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.25;font-weight:700;margin:0;
+text-shadow:0 0 24px rgba(243,247,251,.75)}
+.hero-text p{margin:.4rem 0 0;font-size:1.05rem;text-shadow:0 0 16px rgba(243,247,251,.9)}
+main{max-width:44rem;margin:0 auto;padding:0 1.5rem}
+.ctl{text-align:right;margin:.5rem 0 1rem}
+.ctl button{font:inherit;font-size:.85rem;color:var(--canal);background:none;border:0;padding:.2rem .3rem;margin-left:.8rem;cursor:pointer}
+.ctl button:hover{text-decoration:underline}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";display:inline-block;margin-left:.6rem;vertical-align:.12em;
+border-left:.42em solid currentColor;border-top:.28em solid transparent;border-bottom:.28em solid transparent;
+opacity:.55;transition:transform .15s ease}
+details[open]>summary::after{transform:rotate(90deg)}
+details.machine{margin:0 0 1.5rem}
+details.machine>summary{font-size:1.6rem;line-height:1.25;font-weight:700;padding:.3rem 0 .6rem}
+details.machine>summary::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;
+background:var(--palm);margin-right:.6rem;vertical-align:.18em}
+details.project{border-left:2px solid var(--canal);padding:.35rem 0 .35rem 1rem;margin-left:.2em}
+details.project>summary{font-size:1.15rem;line-height:1.4;font-weight:500}
+.num{display:inline-block;min-width:2.4em;color:var(--canal);font-variant-numeric:tabular-nums}
+.sep{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+details.project ul{list-style:none;margin:.3rem 0 .4rem;padding:0 0 0 2.75rem}
+details.project li{margin:.25rem 0}
+details.project li::before{content:"·";color:var(--mist);margin:0 .5rem 0 -.9rem}
+a{color:var(--canal);text-decoration:underline;text-decoration-color:rgba(63,95,140,.35);text-underline-offset:3px}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--canal);outline-offset:2px;border-radius:2px}
+.tag{display:inline-block;margin-left:.5rem;padding:0 .6em;border-radius:999px;background:var(--dusk);color:var(--ink);
+font-size:.85rem;line-height:1.6;vertical-align:.08em}
+footer{max-width:44rem;margin:2.5rem auto 0;padding:1rem 1.5rem 2.5rem;color:var(--mist);font-size:.85rem;font-weight:400}
+footer p{margin:0 0 .3rem}
+footer h2{font-size:.85rem;font-weight:500;color:var(--ink);margin:1.2rem 0 .3rem}
+@media (max-width:600px){
+.hero{height:auto;min-height:32vh}
+.hero::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:80%;
+background:linear-gradient(rgba(243,247,251,.82),rgba(243,247,251,0))}
+h1{font-size:2rem}
+.hero-text,main,footer{padding-left:1rem;padding-right:1rem}
+}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
 </style>
 </head>
 <body>
+<header class="hero">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/hero-mobile.webp" width="900" height="600">
+<img src="assets/hero.webp" srcset="assets/hero-900.webp 900w, assets/hero.webp 1800w" sizes="100vw" width="1800" height="654" alt="">
+</picture>
+<div class="hero-text">
+<h1>WCCheng MD 入口網頁</h1>
+<p>我做的工具與網站，一頁找到</p>
+</div>
+</header>
 <main>
-<h1>AI_Space 網頁入口</h1>
 <p class="ctl"><button type="button" onclick="document.querySelectorAll('details').forEach(function(d){d.open=true})">全部展開</button><button type="button" onclick="document.querySelectorAll('details').forEach(function(d){d.open=false})">全部收起</button></p>
 <details class="machine" open><summary>Dragonfly</summary>
-<details class="project"><summary>006_ClaudeCode_Playground</summary>
+<details class="project"><summary><span class="num">006</span><span class="sep">_</span>ClaudeCode_Playground</summary>
 <ul>
 <li><a href="https://weichuncheng0104.github.io/006_0029_RadiologyReportWait_Site/" target="_blank" rel="noopener noreferrer">0029 放射科報告等候時間</a></li>
 </ul>
 </details>
-<details class="project"><summary>016_Orientation_Medical_Info_Site</summary>
+<details class="project"><summary><span class="num">016</span><span class="sep">_</span>Orientation_Medical_Info_Site</summary>
 <ul>
-<li><a href="https://016-pgy-orientation-web.vercel.app" target="_blank" rel="noopener noreferrer">PGY Orientation 入口網站</a><span class="tag">〔需登入〕</span></li>
+<li><a href="https://016-pgy-orientation-web.vercel.app" target="_blank" rel="noopener noreferrer">PGY Orientation 入口網站</a><span class="tag">需登入</span></li>
 </ul>
 </details>
-<details class="project"><summary>020_NP_GI_Examer</summary>
+<details class="project"><summary><span class="num">020</span><span class="sep">_</span>NP_GI_Examer</summary>
 <ul>
 <li><a href="https://weichuncheng0104.github.io/020_NP_GI_Examer_Site/" target="_blank" rel="noopener noreferrer">NP 甄審胃腸肝膽題庫</a></li>
-<li><a href="https://weichuncheng0104.github.io/020_NP_GI_Examer_Inner/" target="_blank" rel="noopener noreferrer">Inner 知識整理站</a><span class="tag">〔密碼保護〕</span></li>
+<li><a href="https://weichuncheng0104.github.io/020_NP_GI_Examer_Inner/" target="_blank" rel="noopener noreferrer">Inner 知識整理站</a><span class="tag">密碼保護</span></li>
 </ul>
 </details>
-<details class="project"><summary>024_HBV_TreatmentWebsite</summary>
+<details class="project"><summary><span class="num">024</span><span class="sep">_</span>HBV_TreatmentWebsite</summary>
 <ul>
-<li><a href="https://024-hbv-treatment.vercel.app" target="_blank" rel="noopener noreferrer">HBV 健保治療資格輔助</a><span class="tag">〔需登入〕</span></li>
+<li><a href="https://024-hbv-treatment.vercel.app" target="_blank" rel="noopener noreferrer">HBV 健保治療資格輔助</a><span class="tag">需登入</span></li>
 </ul>
 </details>
-<details class="project"><summary>032_NHI_Card_Info_Agent</summary>
+<details class="project"><summary><span class="num">032</span><span class="sep">_</span>NHI_Card_Info_Agent</summary>
 <ul>
-<li><a href="https://032-nhi-card-info-agent.vercel.app" target="_blank" rel="noopener noreferrer">健保卡資訊解析</a><span class="tag">〔需登入〕</span></li>
+<li><a href="https://032-nhi-card-info-agent.vercel.app" target="_blank" rel="noopener noreferrer">健保卡資訊解析</a><span class="tag">需登入</span></li>
 </ul>
 </details>
-<details class="project"><summary>042_WC_ToolBox</summary>
+<details class="project"><summary><span class="num">042</span><span class="sep">_</span>WC_ToolBox</summary>
 <ul>
 <li><a href="https://weichuncheng0104.github.io/042_WC_ToolBox_Site/" target="_blank" rel="noopener noreferrer">看診工具箱（目錄）</a></li>
 <li><a href="https://042-wc-toolbox.vercel.app/tools/endoscopy-report-202003/" target="_blank" rel="noopener noreferrer">Card 4 內視鏡與病理報告判讀</a></li>
+<li><a href="https://weichuncheng0104.github.io/042_WC_ToolBox_Site/tools/lipid-nhi-202612/" target="_blank" rel="noopener noreferrer">Card 6 健保降血脂藥物評估工具</a></li>
 </ul>
 </details>
-<details class="project"><summary>047_PreVisit_Inbox</summary>
+<details class="project"><summary><span class="num">047</span><span class="sep">_</span>PreVisit_Inbox</summary>
 <ul>
-<li><a href="https://047-inbox.wcchengmd.workers.dev" target="_blank" rel="noopener noreferrer">候診前收件匣（病人端）</a></li>
-<li><a href="https://047-doctor.wcchengmd.workers.dev" target="_blank" rel="noopener noreferrer">候診前收件匣（醫師端）</a><span class="tag">〔Access 保護〕</span></li>
+<li><a href="https://047-inbox.wcchengmd.workers.dev/d/wcc" target="_blank" rel="noopener noreferrer">候診前收件匣（病人端）</a></li>
+<li><a href="https://047-doctor.wcchengmd.workers.dev" target="_blank" rel="noopener noreferrer">候診前收件匣（醫師端）</a><span class="tag">Access 保護</span></li>
 </ul>
 </details>
-<details class="project"><summary>048_TNHP_Toolbox_API</summary>
+<details class="project"><summary><span class="num">048</span><span class="sep">_</span>TNHP_Toolbox_API</summary>
 <ul>
-<li><a href="https://card4-tnhosp-toolbox.vercel.app" target="_blank" rel="noopener noreferrer">Card 4 院內版</a><span class="tag">〔僅院內網路〕</span></li>
+<li><a href="https://card4-tnhosp-toolbox.vercel.app" target="_blank" rel="noopener noreferrer">Card 4 院內版</a><span class="tag">僅院內網路</span></li>
 </ul>
 </details>
-<details class="project"><summary>051_Slide_Vault</summary>
+<details class="project"><summary><span class="num">051</span><span class="sep">_</span>Slide_Vault</summary>
 <ul>
-<li><a href="https://slide-vault-admin.wcchengmd.workers.dev" target="_blank" rel="noopener noreferrer">簡報平台後台</a><span class="tag">〔Access 保護〕</span></li>
+<li><a href="https://slide-vault-admin.wcchengmd.workers.dev" target="_blank" rel="noopener noreferrer">簡報平台後台</a><span class="tag">Access 保護</span></li>
 </ul>
 </details>
 </details>
-<footer>清單更新：2026-12-15</footer>
 </main>
+<footer>
+<p>清單更新：2026-12-16</p>
+<h2>版權宣告</h2>
+<p>© 2026 胃腸肝膽科-鄭維鈞醫師</p>
+<p>本站原創之程式與編排採 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>（姓名標示—非商業）。各連結網站的授權依各站標示。</p>
+<p>建議引用：鄭維鈞，《WCCheng MD 入口網頁》，2026，CC BY-NC 4.0。</p>
+<p>指正／討論歡迎來信：<a href="mailto:wccheng.work2026@gmail.com">wccheng.work2026@gmail.com</a></p>
+</footer>
 </body>
 </html>
